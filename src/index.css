@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101010;
+  --color-surface: #191919;
+  --color-elevated: #222222;
+  --color-hairline: #303030;
+  --color-ink: #ffffff;
+  --color-muted: #a0a0a0;
+  --color-acid: #c5ff45;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #101010;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #101010;
+    color: #ffffff;
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5ff45;
+    outline-offset: 2px;
+  }
+}
+
+/* Pronounced, organic multi-axis floating drift for spatial universe cards */
+@keyframes lpk-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, -14px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, 16px, 0) rotate(0.9deg);
+  }
+}
+
+@keyframes lpk-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 15px, 0) rotate(0.9deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) rotate(-0.9deg);
+  }
+}
+
+@keyframes lpk-float-c {
+  0%,
+  100% {
+    transform: translate3d(0, -10px, 0) rotate(0.6deg);
+  }
+  50% {
+    transform: translate3d(0, 18px, 0) rotate(-1.1deg);
+  }
+}
+
+.lpk-float-a {
+  animation: lpk-float-a 5.2s ease-in-out infinite;
+}
+
+.lpk-float-b {
+  animation: lpk-float-b 6.1s ease-in-out infinite;
+}
+
+.lpk-float-c {
+  animation: lpk-float-c 6.8s ease-in-out infinite;
+}
+
+/* Marquee strip for editorial dividers */
+@keyframes lpk-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.lpk-marquee-track {
+  animation: lpk-marquee 32s linear infinite;
+}
+
+/* Subtle kinetic text-roll hover effect (inspired by Aanstekelijk studio nav) */
+.lpk-roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.lpk-roll-link .lpk-roll-primary,
+.lpk-roll-link .lpk-roll-secondary {
+  display: inline-block;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lpk-roll-link .lpk-roll-secondary {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 100%;
+  color: #c5ff45;
+}
+
+.lpk-roll-link:hover .lpk-roll-primary,
+.lpk-roll-link:focus-visible .lpk-roll-primary {
+  transform: translate3d(0, -100%, 0);
+}
+
+.lpk-roll-link:hover .lpk-roll-secondary,
+.lpk-roll-link:focus-visible .lpk-roll-secondary {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Hide scrollbars on horizontal category rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lpk-float-a,
+  .lpk-float-b,
+  .lpk-float-c,
+  .lpk-marquee-track {
+    animation: none !important;
+  }
+  .lpk-roll-link .lpk-roll-primary,
+  .lpk-roll-link .lpk-roll-secondary {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

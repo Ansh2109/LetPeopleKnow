@@ -1,0 +1,6 @@
+{
+  "name": "LET PEOPLE KNOW® (LPK)",
+  "description": "Discover ideas. Explore possibilities. Create something extraordinary. An interactive floating universe of curated AI prompts, workflows, and creative systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
